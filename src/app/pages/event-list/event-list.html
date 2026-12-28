@@ -1,0 +1,38 @@
+<section class="events-section">
+
+  <div class="page-heading">
+    <div>
+      <p class="subtitle">DISCOVER WHAT'S HAPPENING</p>
+      <h1>Explore Events</h1>
+      <p>Find your next unforgettable experience.</p>
+    </div>
+
+    <div class="favorite-count">
+      ♥ {{ favoriteCount() }} Favorites
+    </div>
+  </div>
+
+  <div class="filters">
+    @for (category of categories; track category) {
+      <button
+        [class.active]="selectedCategory() === category"
+        (click)="selectedCategory.set(category)"
+      >
+        {{ category }}
+      </button>
+    }
+  </div>
+
+  <div class="events-grid">
+    @for (event of filteredEvents(); track event.id) {
+      <app-event-card
+        [event]="event"
+        [isFavorite]="isFavorite(event.id)"
+        (favoriteToggled)="toggleFavorite($event)"
+      />
+    } @empty {
+      <p class="empty-message">No events found in this category.</p>
+    }
+  </div>
+
+</section>

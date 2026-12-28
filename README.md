@@ -1,59 +1,113 @@
-# EventhubZinaBenOthman
+# EventHub — Event Discovery Platform
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.34.
+## 1. Project Description
 
-## Development server
+EventHub is a client-side event discovery application developed using Angular 21. It allows users to explore events, filter them by category, view event details, and manage their favorite events.
 
-To start a local development server, run:
+The application uses TypeScript for its data and application logic, with no backend, database, or external API.
+
+## 2. Technologies Used
+
+- Angular 21
+- TypeScript
+- HTML
+- Less
+- Node.js 24.24.0
+- npm 11.21.3
+
+## 3. Installation and Execution
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project:
+
+```bash
+cd eventhub-zina-ben-othman
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open your browser at:
 
-## Code scaffolding
+http://localhost:4200/
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 4. Project Structure
 
-```bash
-ng generate component component-name
+```text
+src/app/
+├── components/
+│   ├── header/
+│   └── event-card/
+├── models/
+│   └── event.ts
+├── pages/
+│   ├── event-list/
+│   ├── event-details/
+│   ├── about/
+│   └── not-found/
+├── services/
+│   └── event.ts
+├── app.config.ts
+├── app.routes.ts
+├── app.ts
+└── app.html
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 5. Main Components
 
-```bash
-ng generate --help
-```
+- **Header:** Provides navigation between the Events and About pages.
+- **EventList:** Displays events, filters them by category, and manages favorites.
+- **EventCard:** Displays individual event information and emits favorite actions.
+- **EventDetails:** Displays complete information about a selected event.
+- **About:** Presents information about the EventHub platform.
+- **NotFound:** Handles unknown routes and invalid pages.
 
-## Building
+## 6. Implemented Features
 
-To build the project run:
+- Display of six sample events.
+- Three event categories: Technology, Music, and Business.
+- Two free events.
+- Category filtering using Angular Signals.
+- Add and remove favorite events.
+- Favorite counter.
+- Dynamic event details using route parameters.
+- Navigation using Angular Router.
+- Lazy loading of the About page using `loadComponent()`.
+- Custom 404 page.
+- Responsive desktop, tablet, and mobile layouts.
+- Angular built-in pipes for date and currency formatting.
+- Parent-child communication using `input()` and `output()`.
 
-```bash
-ng build
-```
+## 7. Screenshots
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Events Page
+![Events Page](screenshots/events-page.png)
 
-## Running unit tests
+### Category Filtering and Favorites
+![Filters and Favorites](screenshots/filters-favorites.png)
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Event Details
+![Event Details](screenshots/event-details.png)
 
-```bash
-ng test
-```
+### About Page
+![About Page](screenshots/about-page.png)
 
-## Running end-to-end tests
+## 8. Author
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Zina Ben Othman**  
+4DAS_I1 — Esprit  
+Academic Year: 2026–2027

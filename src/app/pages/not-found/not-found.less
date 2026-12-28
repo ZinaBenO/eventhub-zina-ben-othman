@@ -1,0 +1,53 @@
+.not-found-container {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+
+  .error-code {
+    color: #5b4bdb;
+    font-size: 110px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  h1 {
+    margin: 20px 0 10px;
+    color: #24213d;
+    font-size: 30px;
+  }
+
+  p {
+    max-width: 450px;
+    color: #777;
+    line-height: 1.7;
+  }
+
+  .home-button {
+    margin-top: 20px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    background: #5b4bdb;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #4535bd;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .not-found-container .error-code {
+    font-size: 80px;
+  }
+
+  .not-found-container h1 {
+    font-size: 24px;
+  }
+}

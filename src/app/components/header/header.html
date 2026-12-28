@@ -1,0 +1,24 @@
+
+<header class="navbar">
+  <a routerLink="/events" class="logo">
+    <span class="logo-icon">✦</span>
+    EventHub
+  </a>
+
+  <nav class="nav-links">
+    <a
+      routerLink="/events"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Events
+    </a>
+
+    <a
+      routerLink="/about"
+      routerLinkActive="active"
+    >
+      About
+    </a>
+  </nav>
+</header>

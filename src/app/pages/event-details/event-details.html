@@ -1,0 +1,56 @@
+@if (event) {
+  <section class="details-container">
+
+    <a routerLink="/events" class="back-link">
+      ← Back to Events
+    </a>
+
+    <div class="details-card">
+
+      <img
+        [src]="event.imageUrl"
+        [alt]="event.title"
+        class="details-image"
+      >
+
+      <div class="details-content">
+
+        <span class="category">{{ event.category }}</span>
+
+        <h1>{{ event.title }}</h1>
+
+        <p class="description">
+          {{ event.description }}
+        </p>
+
+        <div class="info-item">
+          <strong>Date:</strong>
+          {{ event.date | date:'longDate' }}
+        </div>
+
+        <div class="info-item">
+          <strong>Location:</strong>
+          {{ event.place }}
+        </div>
+
+        <div class="info-item">
+          <strong>Price:</strong>
+
+          @if (event.price === 0) {
+            Free
+          } @else {
+            {{ event.price | currency:'TND':'symbol':'1.0-0' }}
+          }
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+} @else {
+  <section class="not-found">
+    <h1>Event not found</h1>
+    <p>The event you're looking for doesn't exist.</p>
+    <a routerLink="/events">Return to Events</a>
+  </section>
+}
