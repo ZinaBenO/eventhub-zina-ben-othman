@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal, computed } from '@angular/core';
 import { Event } from '../models/event';
 
 @Injectable({
@@ -68,6 +68,46 @@ export class EventService {
       description: 'Explore entrepreneurship strategies and learn from experienced speakers.'
     }
   ];
+  // Favorites management
+favorites = signal<number[]>([]);
+constructor() {
+  const savedFavorites = localStorage.getItem('eventhub-favorites');
+
+  if (savedFavorites) {
+    try {
+      const parsed: unknown = JSON.parse(savedFavorites);
+
+      if (Array.isArray(parsed)) {
+        this.favorites.set(
+          parsed.filter((id): id is number => typeof id === 'number')
+        );
+      }
+    } catch {
+      localStorage.removeItem('eventhub-favorites');
+    }
+  }
+}
+
+favoriteCount = computed(() => this.favorites().length);
+
+toggleFavorite(eventId: number): void {
+  this.favorites.update(currentFavorites => {
+    const updatedFavorites = currentFavorites.includes(eventId)
+      ? currentFavorites.filter(id => id !== eventId)
+      : [...currentFavorites, eventId];
+
+    localStorage.setItem(
+      'eventhub-favorites',
+      JSON.stringify(updatedFavorites)
+    );
+
+    return updatedFavorites;
+  });
+}
+
+isFavorite(eventId: number): boolean {
+  return this.favorites().includes(eventId);
+}
 
   getEvents(): Event[] {
     return this.events;

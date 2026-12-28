@@ -39,7 +39,7 @@
         [class.is-favorite]="isFavorite()"
         (click)="toggleFavorite()"
       >
-        {{ isFavorite() ? '♥ Favorited' : '♡ Add to favorites' }}
+        {{ isFavorite() ? '♥ Favorites' : '♡ Add to favorites' }}
       </button>
       <a
   [routerLink]="['/events', event().id]"

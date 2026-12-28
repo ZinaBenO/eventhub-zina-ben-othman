@@ -2,9 +2,9 @@
 
 ## 1. Project Description
 
-EventHub is a client-side event discovery application developed using Angular 21. It allows users to explore events, filter them by category, view event details, and manage their favorite events.
+EventHub is a client-side event discovery application developed using Angular 21. It allows users to explore events, filter them by category, view event details, and manage their favorite events through a dedicated Favorites page.
 
-The application uses TypeScript for its data and application logic, with no backend, database, or external API.
+The application uses TypeScript for its data and application logic, with no backend, database, or external API. Favorite events are saved locally using the browser's localStorage.
 
 ## 2. Technologies Used
 
@@ -20,7 +20,7 @@ The application uses TypeScript for its data and application logic, with no back
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ZinaBenO/eventhub-zina-ben-othman.git
 ```
 
 Navigate to the project:
@@ -57,6 +57,7 @@ src/app/
 ├── pages/
 │   ├── event-list/
 │   ├── event-details/
+│   ├── favorites/
 │   ├── about/
 │   └── not-found/
 ├── services/
@@ -69,10 +70,11 @@ src/app/
 
 ## 5. Main Components
 
-- **Header:** Provides navigation between the Events and About pages.
-- **EventList:** Displays events, filters them by category, and manages favorites.
+- **Header:** Provides navigation between the Events, Favorites, and About pages, including a live favorites counter.
+- **EventList:** Displays events, filters them by category, and manages favorite actions.
 - **EventCard:** Displays individual event information and emits favorite actions.
 - **EventDetails:** Displays complete information about a selected event.
+- **Favorites:** Displays all saved events and allows users to remove them from their collection.
 - **About:** Presents information about the EventHub platform.
 - **NotFound:** Handles unknown routes and invalid pages.
 
@@ -83,7 +85,9 @@ src/app/
 - Two free events.
 - Category filtering using Angular Signals.
 - Add and remove favorite events.
-- Favorite counter.
+- Dedicated Favorites page.
+- Dynamic favorites counter in the navigation bar.
+- Persistent favorites using browser localStorage, including after page refresh.
 - Dynamic event details using route parameters.
 - Navigation using Angular Router.
 - Lazy loading of the About page using `loadComponent()`.
@@ -95,15 +99,19 @@ src/app/
 ## 7. Screenshots
 
 ### Events Page
+
 ![Events Page](screenshots/events-page.png)
 
 ### Category Filtering and Favorites
+
 ![Filters and Favorites](screenshots/filters-favorites.png)
 
 ### Event Details
+
 ![Event Details](screenshots/event-details.png)
 
 ### About Page
+
 ![About Page](screenshots/about-page.png)
 
 ## 8. Author

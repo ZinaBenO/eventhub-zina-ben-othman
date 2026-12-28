@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-
+import { EventService } from '../../services/event';
 
 @Component({
   selector: 'app-header',
@@ -8,4 +8,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './header.html',
   styleUrl: './header.less',
 })
-export class Header {}
+export class Header {
+  private eventService = inject(EventService);
+
+  favoriteCount = this.eventService.favoriteCount;
+}

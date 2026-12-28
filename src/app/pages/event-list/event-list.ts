@@ -32,27 +32,16 @@ filteredEvents = computed(() => {
   return this.events.filter(event => event.category === category);
 });
 
-  // Stores the IDs of favorite events
-favorites = signal<number[]>([]);
 
-// Returns the number of favorite events
-favoriteCount = signal(0);
+favorites = this.eventService.favorites;
+favoriteCount = this.eventService.favoriteCount;
 // Add or remove an event from favorites
 toggleFavorite(eventId: number): void {
-  this.favorites.update(currentFavorites => {
-    if (currentFavorites.includes(eventId)) {
-      return currentFavorites.filter(id => id !== eventId);
-    }
-
-    return [...currentFavorites, eventId];
-  });
-
-  this.favoriteCount.set(this.favorites().length);
+  this.eventService.toggleFavorite(eventId);
 }
 
-// Check whether an event is already a favorite
 isFavorite(eventId: number): boolean {
-  return this.favorites().includes(eventId);
+  return this.eventService.isFavorite(eventId);
 }
 
 }

@@ -1,0 +1,23 @@
+<section class="favorites-section">
+  <div class="page-heading">
+    <p class="subtitle">YOUR PERSONAL COLLECTION</p>
+    <h1>My Favorites ♥</h1>
+    <p>All the events you've saved in one place.</p>
+  </div>
+
+  <div class="events-grid">
+    @for (event of favoriteEvents(); track event.id) {
+      <app-event-card
+        [event]="event"
+        [isFavorite]="isFavorite(event.id)"
+        (favoriteToggled)="toggleFavorite($event)"
+      />
+    } @empty {
+      <div class="empty-state">
+        <h2>No favorites yet</h2>
+        <p>You haven't saved any events. Explore our events and add your favorites!</p>
+        <a routerLink="/events">Explore Events</a>
+      </div>
+    }
+  </div>
+</section>
